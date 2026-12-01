@@ -1,9 +1,5 @@
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  inputs.treefmt-nix = {
-    url = "github:numtide/treefmt-nix";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
   inputs.nix-darwin = {
     url = "github:nix-darwin/nix-darwin";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -13,7 +9,6 @@
     inputs@{
       self,
       nixpkgs,
-      treefmt-nix,
       nix-darwin,
       ...
     }:
@@ -40,7 +35,7 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
         in
-        (import ./nix/treefmt.nix { inherit pkgs treefmt-nix; }).config.build.wrapper
+        import ./nix/treefmt.nix { inherit pkgs; }
       );
 
       nixosModules.default = ./nix/module.nix;
@@ -61,7 +56,7 @@
         in
         {
           proptest = pkgs.callPackage ./nix/proptest.nix { };
-          treefmt = (import ./nix/treefmt.nix { inherit pkgs treefmt-nix; }).config.build.check ./.;
+          treefmt = (import ./nix/treefmt.nix { inherit pkgs; }).check self;
           # Realize the flake inputs so the binary cache holds their
           # source trees; later runs fetch from the cache instead of
           # re-downloading.
