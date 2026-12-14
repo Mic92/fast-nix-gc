@@ -19,7 +19,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./scripts/wait-for-buildbot.sh "${{ github.event.pull_request.head.sha || github.sha }}"
-      - uses: NixOS/nix-installer-action@main
+      - uses: NixOS/nix-installer-action@no-time-machine-exclusions
         with:
           extra-conf: |
             extra-substituters = https://cache.thalheim.io
